@@ -1,14 +1,16 @@
 package controladores;
 
+import excepciones.InvalidCampException;
 import models.Libro;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class MemoryController implements Controlador {
-    private int id = 0;
+    protected int id = 0;
     private FormController fc;
-    private final Map<String, Libro>listaLibros = new HashMap<>();
+    protected final Map<String, Libro>listaLibros = new LinkedHashMap<>();
 
     public MemoryController() {
         this.fc = new FormController();
@@ -47,29 +49,28 @@ public class MemoryController implements Controlador {
         }
     }
 
-    public void modificarLibro (String isbn) {
+    public boolean modificarLibro (String isbn) {
         if (listaLibros.containsKey(isbn)) {
-            Libro resguardo = new Libro(
-                    listaLibros.get(isbn).getId(),
-                    listaLibros.get(isbn).getIsbn(),
-                    listaLibros.get(isbn).getTitulo(),
-                    listaLibros.get(isbn).getPrecio(),
-                    listaLibros.get(isbn).getGenero(),
-                    listaLibros.get(isbn).getAutor(),
-                    listaLibros.get(isbn).getAnopublicacion());
+            System.out.println("Datos a modificar: \n" + listaLibros.get(isbn));
+            System.out.println("[1.Titulo, 2.Precio, 3.Genero, 4.Autor, 5.Año]");
 
-            System.out.println("Datos a modificar: \n" +
-                    " ISBN: " + resguardo.getIsbn() +
-                    "\n Titulo: " + resguardo.getTitulo() +
-                    "\n Precio: " + resguardo.getPrecio() +
-                    "\n Genero: " + resguardo.getGenero() +
-                    "\n Autor: " + resguardo.getTitulo() +
-                    "\n Año: " + resguardo.getTitulo() + "\n");
-
-            System.out.println("[1.ISBN, 2.Titulo, 3.Precio, 4.Genero, 5.Autor, 6.Año]");
-            fc.opcionElegir();
+            int opcion = fc.opcionElegir();
+            switch (opcion) {
+                case 1 -> listaLibros.get(isbn).setTitulo(fc.cambioTitulo());
+                case 2 -> listaLibros.get(isbn).setPrecio(fc.cambioPrecio());
+                case 3 -> listaLibros.get(isbn).setGenero(fc.cambioGenero());
+                case 4 -> listaLibros.get(isbn).setAutor(fc.cambioAutor());
+                case 5 -> listaLibros.get(isbn).setAnopublicacion(fc.cambioAno());
+                default -> {
+                    System.out.println("Debes elegir una opción entre 1 y 5.");
+                    return false;
+                }
+            }
+            System.out.println("DATOS MODIFICADOS: \n" + listaLibros.get(isbn));
+            return true;
         } else {
             System.out.println("No se encontró ningún libro con ISBN: " + isbn);
+            return false;
         }
     }
 

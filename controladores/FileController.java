@@ -36,11 +36,8 @@ public class FileController extends MemoryController {
     public void cargarLibros () {
         if (this.dataFile.exists()) {
             try (Scanner reader = new Scanner(this.dataFile)){
-
                 // 1. Saltar la primera línea (cabecera)
-                if (reader.hasNextLine()) {
-                    reader.nextLine();
-                }
+                if (reader.hasNextLine()) {reader.nextLine();}
 
                 while (reader.hasNextLine()) {
                     String linea = reader.nextLine();
@@ -57,7 +54,11 @@ public class FileController extends MemoryController {
                     int anopubli = Integer.parseInt(datos[6]);
 
                     Libro l = new Libro(id, isbn, titulo, precio, genero, autor, anopubli);
-                    super.anadirLibro(l.getIsbn(), l.getTitulo(), l.getPrecio(), l.getGenero(), l.getAutor(), l.getAnopublicacion());
+                    this.listaLibros.put(l.getIsbn(), l);
+
+                    if (id > this.id) {
+                        this.id = id;
+                    }
                 }
 
             } catch (FileNotFoundException e) {
@@ -91,16 +92,23 @@ public class FileController extends MemoryController {
     public void mostrarLibros() {
         super.mostrarLibros();
     }
-
     @Override
     public void buscarLibro(String isbn) {
         super.buscarLibro(isbn);
     }
-    @Override
-    public void modificarLibro (String isbn) {
-        super.modificarLibro(isbn);
+
+    public void actualizarFichero () {
+
     }
 
+    @Override
+    public boolean modificarLibro (String isbn) {
+        boolean modificado = super.modificarLibro(isbn);
+        if (modificado) {
+            actualizarFichero();
+        }
+        return modificado;
+    }
     @Override
     public void eliminarLibro(String isbn) {
         super.eliminarLibro(isbn);

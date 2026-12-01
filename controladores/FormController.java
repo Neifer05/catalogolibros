@@ -90,6 +90,23 @@ public class FormController {
         c.anadirLibro(prototipo.getIsbn(), prototipo.getTitulo(), prototipo.getPrecio(), prototipo.getGenero(), prototipo.getAutor(), prototipo.getAnopublicacion());
     }
     public int opcionElegir () {
+        int opcion = sc.nextInt();
+        sc.nextLine();
+        return opcion;
+    }
+    public String cambioTitulo () {
+        return sc.nextLine();
+    }
+    public String cambioGenero () {
+        return sc.nextLine();
+    }
+    public String cambioAutor () {
+        return sc.nextLine();
+    }
+    public Float cambioPrecio () {
+        return sc.nextFloat();
+    }
+    public int cambioAno () {
         return sc.nextInt();
     }
 }
